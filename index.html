@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffd23f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#33285a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="6-Week Cut">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>6-Week Cut</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE joyful everyday: a cheerful kitchen sticker chart you want to fill in
+   IDEA a fridge chart covered in food stickers, the menu priced like bright shelf tags in kcal
+   PICTURE the 42-day tick grid turning mint as days are done, with smiling potato, egg, banana and tomato stickers
+   COLOUR sunny yellow header, coral weeks band, mint for done, berry for today; deep plum ink
+   TYPE Fredoka for display, Nunito for text
+   LAYOUT sun band: title, figures and stickers above the full-width grid; then tags, coral weeks band, weigh-ins, mint shopping, swaps */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1426);--ink:light-dark(#22183a,#fbf4ff);--mut:light-dark(#5f567a,#bcb0dc);--line:light-dark(#e9e3f5,#3b3053);--card:light-dark(#fff,#241c36);--edge:light-dark(#22183a,#6b5a96);--dk:#22183a;--sun:#ffd23f;--coral:#ff7a66;--mint:#3ccf91;--sky:#59bfff;--berry:#ff4f9a;--lilac:#b9a2ff;--top:light-dark(#ffd23f,#33285a);--wband:light-dark(#ff7a66,#4a2340);--sband:light-dark(#dcfbe9,#15302a);--tint:light-dark(#fff4c7,#2e2542);--chip:light-dark(#e3f3ff,#2b3a5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fd{margin:0;font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,42px)}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mut{color:var(--mut)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.sec{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 32px;margin-bottom:26px}
+.sec p{max-width:56ch}
+.sw{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:-2px;margin-right:6px;border:2px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--top)}
+.nav{display:flex;gap:6px 20px;overflow-x:auto;margin:0 0 18px;font-size:15px;font-weight:800}
+.nav a{flex:none;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;padding:8px 0}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 40px;align-items:center;margin-bottom:28px}
+h1{font-size:clamp(44px,5.4vw,52px);font-weight:700}
+.lede{margin-top:10px;font-size:17px;max-width:44ch;font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.figs div{background:var(--card);border:2.5px solid var(--edge);border-radius:16px;padding:10px 12px;box-shadow:3px 3px 0 var(--edge);font-size:14px;font-weight:700;line-height:1.3}
+.figs b{display:block;font-family:Fredoka,Nunito,sans-serif;font-size:clamp(24px,2.8vw,34px);font-weight:600;line-height:1;margin-bottom:4px}
+.stick{display:block;width:100%;max-width:400px;height:auto;margin-left:auto;overflow:visible}
+.board{background:var(--card);border:2.5px solid var(--edge);border-radius:24px;padding:clamp(14px,2.2vw,26px);box-shadow:6px 6px 0 var(--edge)}
+.ptop{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-bottom:18px}
+.pbig{font-size:clamp(30px,3.6vw,42px);line-height:1}
+.psm{font-size:15px;font-weight:700;color:var(--mut)}
+.meter{flex:1 1 140px;max-width:300px;height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:99px;background:var(--mint);transition:width .4s}
+.startl{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:15px;font-weight:700}
+input[type=date],.in input{font-size:16px;min-height:44px;padding:6px 12px;border:2.5px solid var(--line);border-radius:14px;background:var(--bg)}
+.grid{display:grid;grid-template-columns:auto repeat(7,minmax(0,1fr));gap:6px}
+.dh{text-align:center;font-size:13px;font-weight:800;color:var(--mut)}
+.wk{align-self:center;padding-right:6px;font-size:14px;font-weight:800;white-space:nowrap}
+.wk.now{color:var(--berry)}
+.cell{position:relative;height:clamp(44px,5.4vw,60px);border:2.5px solid var(--line);border-radius:14px;background:var(--bg);padding:5px 8px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;line-height:1.1}
+.cell .d{font-size:15px;font-weight:800}
+.cell .m{font-size:13px;font-weight:700;color:var(--mut)}
+.cell.done{background:var(--mint);border-color:var(--mint);color:var(--dk)}
+.cell.done .m{color:inherit}
+.cell.done::after{content:"";position:absolute;right:9px;bottom:10px;width:12px;height:7px;border-left:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg)}
+.cell.today{border-color:var(--berry);box-shadow:inset 0 0 0 1.5px var(--berry);animation:ring 2.2s ease-out infinite}
+@keyframes ring{0%{box-shadow:inset 0 0 0 1.5px var(--berry),0 0 0 0 color-mix(in srgb,var(--berry) 55%,transparent)}70%,100%{box-shadow:inset 0 0 0 1.5px var(--berry),0 0 0 9px color-mix(in srgb,var(--berry) 0%,transparent)}}
+.cell:disabled{cursor:default;opacity:.5}
+.cell:not(:disabled):hover{transform:translateY(-2px)}
+.cell{transition:transform .15s}
+.cell.pop{z-index:2;animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.2) rotate(-5deg)}70%{transform:scale(.95) rotate(2deg)}100%{transform:scale(1)}}
+.bit{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:2px;pointer-events:none;animation:burst .75s ease-out forwards}
+@keyframes burst{0%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(240deg) scale(.4);opacity:0}}
+.grid.intro .cell{animation:drop .45s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--i) * 14ms)}
+@keyframes drop{from{transform:scale(.4);opacity:0}}
+.bob{transform-box:fill-box;transform-origin:center;animation:bob 4.5s ease-in-out infinite}
+.b2{animation-duration:5s;animation-delay:-1.2s}.b3{animation-duration:4s;animation-delay:-2.4s}.b4{animation-duration:5.5s;animation-delay:-3.1s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(2.5deg)}}
+.twk{transform-box:fill-box;transform-origin:center;animation:twk 2.4s ease-in-out infinite}
+@keyframes twk{0%,100%{transform:scale(.6) rotate(0);opacity:.55}50%{transform:scale(1.2) rotate(45deg);opacity:1}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,91%,97%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+.meter i{background:repeating-linear-gradient(-45deg,#3ccf91 0 10px,#62e0aa 10px 20px);background-size:28.28px 28.28px;animation:slide 1.2s linear infinite}
+@keyframes slide{to{background-position:28.28px 0}}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:14px;font-size:14px;font-weight:600;color:var(--mut)}
+.save{margin-left:auto;font-weight:800}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.stick{max-width:300px;margin:0 auto}}
+@media(max-width:600px){.grid{gap:4px}.cell{padding:4px 5px;border-radius:10px}.cell .m{display:none}.cell.done::after{right:5px;bottom:7px;width:9px;height:5px;border-width:0 0 2px 2px}.wk{font-size:13px;padding-right:2px}.startl{margin-left:0}.save{margin-left:0}.figs b{font-size:24px}}
+</style>
+<header class="band top">
+<div class="wrap">
+<nav class="nav" aria-label="Sections"><a href="#tracker">Tracker</a><a href="#menu">Daily menu</a><a href="#weeks">6 weeks</a><a href="#weigh">Weigh-ins</a><a href="#shop">Shopping</a><a href="#swaps">Swaps and rules</a></nav>
+<div class="head">
+<div>
+<h1>6-Week Cut</h1>
+<p class="lede">The same simple, tasty day of food for 42 days. Everything comes from Biedronka, and potatoes are the star carb.</p>
+<div class="figs">
+<div><b class="num" data-to="1900" data-u="">1,900</b>kcal a day</div>
+<div><b class="num" data-to="156" data-u=" g">156 g</b>protein a day</div>
+<div><b class="num" data-to="450" data-u=" g">450 g</b>potatoes a day</div>
+</div>
+</div>
+<svg class="stick" viewBox="0 0 320 200" role="img" aria-label="Smiling potato, egg, banana and tomato stickers">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path class="twk" d="M190 22l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#ff4f9a" stroke="none"/>
+<path class="twk" style="animation-delay:-.9s" d="M18 150l2.5 8 8 2.5-8 2.5-2.5 8-2.5-8-8-2.5 8-2.5z" fill="#59bfff" stroke="none"/>
+<path class="twk" style="animation-delay:-1.6s" d="M306 104l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffffff" stroke="none"/>
+<g class="bob b2"><g transform="translate(46 60)">
+<circle r="33" stroke="#fff" stroke-width="12"/>
+<circle r="33" fill="#ff5a4a" stroke="#22183a" stroke-width="4"/>
+<ellipse cx="-13" cy="-13" rx="9" ry="6" fill="#ff9d8f"/>
+<path d="M0-36l6 10 12-2-8 8 4 10-14-6-14 6 4-10-8-8 12 2z" fill="#2fbf71" stroke="#22183a" stroke-width="3"/>
+<circle cx="-9" cy="2" r="3" fill="#22183a"/><circle cx="9" cy="2" r="3" fill="#22183a"/>
+<path d="M-8 11q8 7 16 0" stroke="#22183a" stroke-width="3"/>
+</g></g>
+<g class="bob"><g transform="translate(122 122) rotate(-10)">
+<ellipse rx="76" ry="56" stroke="#fff" stroke-width="14"/>
+<ellipse rx="76" ry="56" fill="#c98a4b" stroke="#22183a" stroke-width="4"/>
+<ellipse cx="-22" cy="-26" rx="30" ry="11" fill="#e2ab6d"/>
+<circle cx="-46" cy="14" r="5" fill="#a5682f"/><circle cx="42" cy="-24" r="4" fill="#a5682f"/><circle cx="48" cy="24" r="5.5" fill="#a5682f"/><circle cx="-10" cy="36" r="3.5" fill="#a5682f"/>
+<g class="blink"><circle cx="-17" cy="-2" r="5.5" fill="#22183a"/><circle cx="17" cy="-2" r="5.5" fill="#22183a"/>
+<circle cx="-15" cy="-4" r="1.8" fill="#fff"/><circle cx="19" cy="-4" r="1.8" fill="#fff"/></g>
+<ellipse cx="-32" cy="12" rx="9" ry="5.5" fill="#ff8f8f" opacity=".8"/><ellipse cx="32" cy="12" rx="9" ry="5.5" fill="#ff8f8f" opacity=".8"/>
+<path d="M-14 14q14 16 28 0" stroke="#22183a" stroke-width="4"/>
+</g></g>
+<g class="bob b3"><g transform="translate(252 60) rotate(12)">
+<ellipse rx="45" ry="34" stroke="#fff" stroke-width="12"/>
+<ellipse rx="45" ry="34" fill="#fffaf0" stroke="#22183a" stroke-width="4"/>
+<circle r="21" fill="#ffb21f" stroke="#22183a" stroke-width="3"/>
+<circle cx="-7" cy="-3" r="2.8" fill="#22183a"/><circle cx="7" cy="-3" r="2.8" fill="#22183a"/>
+<path d="M-6 6q6 6 12 0" stroke="#22183a" stroke-width="2.6"/>
+</g></g>
+<g class="bob b4"><g transform="translate(250 150) rotate(-8)">
+<path d="M-60-10Q0 72 60-14Q0 26-60-10Z" stroke="#fff" stroke-width="12"/>
+<path d="M-60-10Q0 72 60-14Q0 26-60-10Z" fill="#ffd84a" stroke="#22183a" stroke-width="4"/>
+<circle cx="-60" cy="-10" r="4" fill="#6b4a1f"/><circle cx="60" cy="-14" r="4" fill="#6b4a1f"/>
+<circle cx="-8" cy="17" r="2.6" fill="#22183a"/><circle cx="8" cy="17" r="2.6" fill="#22183a"/>
+<path d="M-6 24q6 5 12 0" stroke="#22183a" stroke-width="2.6"/>
+</g></g>
+</g>
+</svg>
+</div>
+<div class="board" id="tracker">
+<div class="ptop">
+<div><div class="pbig fd num" id="pbig">Day 0</div><div class="psm" id="psm">Starts Monday</div></div>
+<div class="meter" aria-hidden="true"><i id="pm"></i></div>
+<label class="startl" for="start">Start date <input type="date" id="start"></label>
+</div>
+<div class="grid" id="grid"></div>
+<p class="legend"><span><i class="sw" style="background:var(--mint);border-color:var(--mint)"></i>On plan</span><span><i class="sw" style="border-color:var(--berry)"></i>Today</span><span>Tap a day when you stuck to the plan.</span><span class="save" data-save>Saved on this phone</span></p>
+</div>
+</div>
+</header>
+
+<style>
+.tags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tag{display:flex;flex-direction:column;background:var(--card);border:2.5px solid var(--edge);border-radius:20px;overflow:hidden;box-shadow:5px 5px 0 var(--edge);transition:transform .2s,box-shadow .2s}
+.tag:hover{transform:translate(-2px,-4px) rotate(-.8deg);box-shadow:8px 10px 0 var(--edge)}
+.tag:nth-child(even):hover{transform:translate(-2px,-4px) rotate(.8deg)}
+.tag header{color:var(--dk);border-bottom:2.5px solid var(--edge);padding:12px 14px}
+.t1 header{background:var(--sun)}.t2 header{background:var(--coral)}.t3 header{background:var(--mint)}.t4 header{background:var(--lilac)}
+.tag h3{font-size:26px}
+.tag header p{font-size:15px;font-weight:800}
+.tag ul{list-style:none;margin:0;padding:14px;display:grid;gap:10px}
+.tag li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;font-size:15px;line-height:1.3}
+.tag li b{white-space:nowrap;font-weight:800}
+.tag li i{display:block;font-style:normal;font-size:13px;color:var(--mut)}
+.how{margin:auto 14px 0;padding:10px 0;border-top:2px dotted var(--line);font-size:14px;color:var(--mut)}
+.price{display:flex;align-items:end;justify-content:space-between;gap:8px;padding:8px 14px 14px}
+.price .k{font-weight:800;white-space:nowrap}
+.price .k b{font-family:Fredoka,Nunito,sans-serif;font-size:46px;font-weight:600;line-height:.85;margin-right:3px}
+.price .p{font-size:14px;white-space:nowrap}
+.price .p b{font-size:18px;font-weight:800}
+.tot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 40px;align-items:center;margin-top:28px;padding:18px 20px;border-radius:20px;background:var(--tint)}
+.tot .big{font-size:clamp(32px,3.6vw,44px);line-height:1}
+.mac{display:flex;gap:4px;height:26px;margin-bottom:10px}
+.mac i{display:block;height:100%;border-radius:99px}
+.mkey{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;font-weight:700}
+.mkey .sw{border:0;border-radius:50%}
+@media(max-width:1040px){.tags{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tags{grid-template-columns:minmax(0,1fr)}.tot{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="menu">
+<div class="wrap">
+<div class="sec"><h2>The daily menu</h2><p class="mut">Four meals, every day. Weigh potatoes, chicken and bread on a kitchen scale. Potatoes weigh about the same raw or boiled.</p></div>
+<div class="tags">
+<article class="tag t1">
+<header><h3>Breakfast</h3><p>Eggs on rye</p></header>
+<ul>
+<li><b>3</b><span>eggs<i>jajka</i></span></li>
+<li><b>105 g</b><span>wholegrain rye bread, 3 slices<i>chleb żytni razowy</i></span></li>
+<li><b>1</b><span>tomato or cucumber<i>pomidor / ogórek</i></span></li>
+</ul>
+<p class="how">Boil the eggs, or scramble them in a non-stick pan with a splash of water. No oil.</p>
+<div class="price"><span class="p"><b>26 g</b> protein</span><span class="k"><b>505</b>kcal</span></div>
+</article>
+<article class="tag t2">
+<header><h3>Lunch</h3><p>Chicken and potato tray</p></header>
+<ul>
+<li><b>150 g</b><span>chicken breast, weighed raw<i>filet z kurczaka</i></span></li>
+<li><b>350 g</b><span>potatoes<i>ziemniaki</i></span></li>
+<li><b>200 g</b><span>frozen mixed vegetables<i>mrożona mieszanka warzyw</i></span></li>
+<li><b>1 tbsp</b><span>rapeseed oil, plus salt, paprika, garlic<i>olej rzepakowy</i></span></li>
+</ul>
+<p class="how">Cut the chicken into chunks. One tray at 200°C: 35–40 min with raw potatoes, about 25 min with pre-boiled. An air fryer works too.</p>
+<div class="price"><span class="p"><b>46 g</b> protein</span><span class="k"><b>590</b>kcal</span></div>
+</article>
+<article class="tag t3">
+<header><h3>Snack</h3><p>Protein skyr bowl</p></header>
+<ul>
+<li><b>150 g</b><span>natural skyr<i>skyr naturalny</i></span></li>
+<li><b>1 scoop</b><span>protein powder, about 30 g<i>odżywka białkowa</i></span></li>
+<li><b>1</b><span>banana<i>banan</i></span></li>
+<li><b>15 g</b><span>walnuts, a small handful<i>orzechy włoskie</i></span></li>
+</ul>
+<p class="how">Stir the protein powder into the skyr with a splash of water, then top with sliced banana and walnuts. Eat it between lunch and dinner, or after training.</p>
+<div class="price"><span class="p"><b>43 g</b> protein</span><span class="k"><b>420</b>kcal</span></div>
+</article>
+<article class="tag t4">
+<header><h3>Dinner</h3><p>Pyry z gzikiem</p></header>
+<ul>
+<li><b>100 g</b><span>boiled potatoes, about 1 small one<i>ziemniaki</i></span></li>
+<li><b>200 g</b><span>half-fat cottage cheese<i>twaróg półtłusty</i></span></li>
+<li><b>3 tbsp</b><span>natural yogurt<i>jogurt naturalny</i></span></li>
+<li><b>5</b><span>radishes, plus chopped chives or green onion<i>rzodkiewki, szczypiorek</i></span></li>
+</ul>
+<p class="how">Mix the cottage cheese with the yogurt, chopped veg, salt and pepper. Eat it with the warm potato. Add cucumber or more radishes if you want a bigger plate.</p>
+<div class="price"><span class="p"><b>41 g</b> protein</span><span class="k"><b>385</b>kcal</span></div>
+</article>
+</div>
+<div class="tot">
+<div><div class="big fd num">1,900 kcal</div><div class="mut" style="font-weight:700">a day, with 156 g protein</div></div>
+<div>
+<div class="mac" role="img" aria-label="Calories from protein 34%, carbs 40%, fat 26%"><i style="width:34%;background:var(--mint)"></i><i style="width:40%;background:var(--sun)"></i><i style="width:26%;background:var(--coral)"></i></div>
+<div class="mkey"><span><i class="sw" style="background:var(--mint)"></i>Protein 156 g, 34%</span><span><i class="sw" style="background:var(--sun)"></i>Carbs about 185 g, 40%</span><span><i class="sw" style="background:var(--coral)"></i>Fat about 50 g, 26%</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.road{background:var(--wband);color:var(--ink)}
+.road .sec p{font-weight:700}
+.weeks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.weeks li{display:flex;flex-direction:column;gap:8px;padding:16px;background:var(--card);color:var(--ink);border:2.5px solid var(--edge);border-radius:20px;box-shadow:4px 4px 0 var(--edge)}
+.weeks li{transition:transform .2s,box-shadow .2s}
+.weeks li:hover{transform:translateY(-4px);box-shadow:5px 8px 0 var(--edge)}
+.weeks li.now{background:var(--sun);color:var(--dk);animation:nudge 3s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:rotate(0)}6%{transform:rotate(-1.5deg)}12%{transform:rotate(1.5deg)}18%{transform:rotate(0)}}
+.wn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14px;font-weight:800}
+.pill{font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--berry);color:var(--dk)}
+.weeks li.now .wn::after{content:"This week";font-size:13px;padding:2px 10px;border-radius:99px;background:var(--dk);color:var(--sun)}
+.weeks h3{font-size:24px}
+.weeks p{font-size:15px;line-height:1.45}
+.steps{margin-top:auto;align-self:flex-start;white-space:nowrap;padding:4px 12px;border-radius:99px;background:var(--chip);color:var(--ink);font-weight:800;font-size:14px}
+.weeks li.now .steps{background:#fff;color:var(--dk)}
+@media(max-width:1040px){.weeks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.weeks{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band road" id="weeks">
+<div class="wrap">
+<div class="sec"><h2>Six weeks, one at a time</h2><p>The menu stays the same. Each week adds one habit and a daily step target, and weeks 3 and 5 are check-ins where you may adjust calories.</p></div>
+<ol class="weeks" id="wlist">
+<li data-w="1"><div class="wn">Week 1</div><h3>Set up</h3><p>Get a kitchen scale and weigh your food. Weigh yourself every morning after the toilet. The first drop is mostly water, so don't judge it yet.</p><div class="steps">7,000 steps</div></li>
+<li data-w="2"><div class="wn">Week 2</div><h3>Lock in</h3><p>No changes to the menu. Add three full-body strength sessions a week to keep your muscle while you lose fat.</p><div class="steps">8,000 steps</div></li>
+<li data-w="3"><div class="wn">Week 3 <span class="pill">Check-in</span></div><h3>First check</h3><p>Compare your weekly average weights. The weigh-in section below tells you to hold, step down or step up.</p><div class="steps">8,000 steps</div></li>
+<li data-w="4"><div class="wn">Week 4</div><h3>Push</h3><p>Keep the menu and the training. Add a 15-minute walk after lunch or dinner.</p><div class="steps">9,000 steps</div></li>
+<li data-w="5"><div class="wn">Week 5 <span class="pill">Check-in</span></div><h3>Second check</h3><p>Same check as week 3. Make at most one change, then hold it to the end.</p><div class="steps">9,000 steps</div></li>
+<li data-w="6"><div class="wn">Week 6</div><h3>Finish</h3><p>Last weigh-in, waist measurement and a photo. After the cut, eat about 240 kcal more a day (2 slices of bread and 100 g potatoes) to hold your result.</p><div class="steps">10,000 steps</div></li>
+</ol>
+</div>
+</section>
+
+<style>
+.wgrid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px 48px;align-items:start}
+.wl{display:grid;gap:8px}
+.wr{display:grid;grid-template-columns:4.6em 8em minmax(0,1fr);align-items:center;gap:10px}
+.wr label{font-weight:800}
+.in{position:relative}
+.in input{width:100%;padding-right:36px}
+.in span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:700;color:var(--mut);pointer-events:none}
+.chg{font-size:14px;line-height:1.25;color:var(--mut);font-variant-numeric:tabular-nums}
+.chg b{display:block;color:var(--ink);font-weight:800}
+.verdict{margin-top:18px;padding:16px 18px;border-radius:20px;background:var(--tint)}
+.verdict h3{font-size:24px;margin-bottom:6px}
+.verdict p+p{margin-top:6px}
+.fig{position:relative;min-height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:600 13px Nunito,system-ui,sans-serif;fill:var(--mut)}
+.fig .lbl{font-weight:800;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.flegend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;font-weight:600;color:var(--mut);margin:10px 0 24px}
+.ladder{display:grid;gap:10px;margin-top:10px}
+.rung{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:4px 16px;align-items:center;padding:12px 14px;border:2.5px solid var(--line);border-radius:18px}
+.rung b{font-family:Fredoka,Nunito,sans-serif;font-size:28px;font-weight:600;line-height:1}
+.rung strong{display:block;font-weight:800}
+.rung span{font-size:15px;color:var(--mut)}
+.rung .tg{display:none;margin-left:8px;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:800;background:var(--mint);color:var(--dk)}
+.rung.rec{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 14%,transparent)}
+.rung.rec .tg{display:inline-block;animation:pop .45s ease-out}
+@media(max-width:860px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="weigh">
+<div class="wrap">
+<div class="sec"><h2>Weekly weigh-ins</h2><p class="mut">Weigh in each morning, then enter each week's average here. A good pace is 0.5–1% of your body weight a week.</p></div>
+<div class="wgrid">
+<div>
+<div class="wl">
+<div class="wr"><label for="w0">Start</label><div class="in"><input id="w0" type="text" inputmode="decimal" autocomplete="off"><span>kg</span></div><div class="chg" id="c0"></div></div>
+<div class="wr"><label for="w1">Week 1</label><div class="in"><input id="w1" type="text" inputmode="decimal" autocomplete="off"><span>kg</span></div><div class="chg" id="c1"></div></div>
+<div class="wr"><label for="w2">Week 2</label><div class="in"><input id="w2" type="text" inputmode="decimal" autocomplete="off"><span>kg</span></div><div class="chg" id="c2"></div></div>
+<div class="wr"><label for="w3">Week 3</label><div class="in"><input id="w3" type="text" inputmode="decimal" autocomplete="off"><span>kg</span></div><div class="chg" id="c3"></div></div>
+<div class="wr"><label for="w4">Week 4</label><div class="in"><input id="w4" type="text" inputmode="decimal" autocomplete="off"><span>kg</span></div><div class="chg" id="c4"></div></div>
+<div class="wr"><label for="w5">Week 5</label><div class="in"><input id="w5" type="text" inputmode="decimal" autocomplete="off"><span>kg</span></div><div class="chg" id="c5"></div></div>
+<div class="wr"><label for="w6">Week 6</label><div class="in"><input id="w6" type="text" inputmode="decimal" autocomplete="off"><span>kg</span></div><div class="chg" id="c6"></div></div>
+</div>
+<div class="verdict" aria-live="polite"><h3 id="vhd">No weigh-ins yet</h3><p id="vtxt">Enter your start weight, then each week's average. Your first verdict comes after week 1.</p><p id="vtot" class="mut"></p></div>
+</div>
+<div>
+<div class="fig"><svg id="wsvg" role="img" aria-label="Weekly average weight against the target band"></svg></div>
+<div class="flegend"><span><i class="sw" style="background:color-mix(in srgb,var(--mint) 30%,transparent);border-color:var(--mint)"></i>Target band, 0.5–1% a week</span><span><i class="sw" style="background:var(--berry);border-color:var(--berry);border-radius:50%"></i>Your weekly average</span></div>
+<h3 style="font-size:24px">Calorie ladder</h3>
+<div class="ladder">
+<div class="rung" data-r="down"><b class="num">1,780</b><div><strong>Step down<span class="tg">Recommended</span></strong><span>Drop 1 slice of bread at breakfast and 50 g of potatoes at lunch.</span></div></div>
+<div class="rung" data-r="hold"><b class="num">1,900</b><div><strong>Hold<span class="tg">Recommended</span></strong><span>The menu above, unchanged.</span></div></div>
+<div class="rung" data-r="up"><b class="num">1,980</b><div><strong>Step up<span class="tg">Recommended</span></strong><span>Add 1 slice of bread at breakfast.</span></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.shop{background:var(--sband)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 48px;align-items:start}
+.cols{columns:2 260px;column-gap:32px}
+.grp{break-inside:avoid;margin-bottom:22px}
+.grp h3{font-size:22px;margin-bottom:4px}
+.it{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:6px 0;border-bottom:2px dotted color-mix(in srgb,var(--mut) 40%,transparent);cursor:pointer;line-height:1.3;font-weight:600}
+.it input{width:22px;height:22px;margin:0;accent-color:#2fbf71}
+.it input:checked{animation:pop .35s ease-out}
+.it i{display:block;font-style:normal;font-size:13px;font-weight:400;color:var(--mut)}
+.it b{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;font-weight:800}
+.it:has(input:checked) span,.it:has(input:checked) b{text-decoration:line-through;color:var(--mut)}
+.btn{min-height:44px;padding:8px 18px;border:2.5px solid var(--edge);border-radius:99px;background:var(--sun);color:var(--dk);font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--edge);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--edge)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)}
+.shopbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
+.prepbox{background:var(--card);border:2.5px solid var(--edge);border-radius:20px;padding:18px;box-shadow:5px 5px 0 var(--edge)}
+.prep{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:14px}
+.prep li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding-bottom:14px;border-bottom:2px dotted var(--line)}
+.prep li:last-child{border-bottom:0;padding-bottom:0}
+.prep b{font-family:Fredoka,Nunito,sans-serif;font-size:20px;font-weight:600;line-height:1.2}
+.prep p{font-size:15px}
+@media(max-width:860px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.prep li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="band shop" id="shop">
+<div class="wrap">
+<div class="sec"><h2>Weekly shopping list</h2><p class="mut">Enough for 7 days of the menu. Tick items off in the shop, then untick everything for next week.</p></div>
+<div class="sgrid">
+<div>
+<div class="shopbar"><button type="button" class="btn" id="reset">Untick all for next week</button></div>
+<div class="cols">
+<div class="grp"><h3>Vegetables and fruit</h3>
+<label class="it"><input type="checkbox" id="s1"><span>Potatoes<i>ziemniaki, a 5 kg bag lasts about 1½ weeks</i></span><b>3.2 kg</b></label>
+<label class="it"><input type="checkbox" id="s2"><span>Bananas<i>banany</i></span><b>7</b></label>
+<label class="it"><input type="checkbox" id="s3"><span>Tomatoes or cucumbers<i>pomidory, ogórki</i></span><b>7</b></label>
+<label class="it"><input type="checkbox" id="s4"><span>Radishes<i>rzodkiewka</i></span><b>3 bunches</b></label>
+<label class="it"><input type="checkbox" id="s5"><span>Chives or green onion<i>szczypiorek, dymka</i></span><b>2 bunches</b></label>
+</div>
+<div class="grp"><h3>Fridge</h3>
+<label class="it"><input type="checkbox" id="s6"><span>Chicken breast<i>filet z kurczaka</i></span><b>1.05 kg</b></label>
+<label class="it"><input type="checkbox" id="s7"><span>Eggs<i>jajka</i></span><b>21</b></label>
+<label class="it"><input type="checkbox" id="s8"><span>Half-fat cottage cheese<i>twaróg półtłusty</i></span><b>6 × 250 g</b></label>
+<label class="it"><input type="checkbox" id="s9"><span>Natural skyr<i>skyr naturalny</i></span><b>7 × 150 g</b></label>
+<label class="it"><input type="checkbox" id="s10"><span>Natural yogurt<i>jogurt naturalny</i></span><b>400 g</b></label>
+</div>
+<div class="grp"><h3>Bread, freezer, pantry</h3>
+<label class="it"><input type="checkbox" id="s11"><span>Wholegrain rye bread<i>chleb żytni razowy, about 1½ loaves</i></span><b>750 g</b></label>
+<label class="it"><input type="checkbox" id="s12"><span>Frozen mixed vegetables<i>mrożona mieszanka warzyw</i></span><b>1.4 kg</b></label>
+<label class="it"><input type="checkbox" id="s13"><span>Walnuts<i>orzechy włoskie</i></span><b>105 g</b></label>
+<label class="it"><input type="checkbox" id="s16"><span>Protein powder<i>odżywka białkowa, a 700 g tub lasts about 3 weeks</i></span><b>7 scoops</b></label>
+<label class="it"><input type="checkbox" id="s14"><span>Rapeseed oil<i>olej rzepakowy, a bottle lasts weeks</i></span><b>70 ml</b></label>
+<label class="it"><input type="checkbox" id="s15"><span>Salt, pepper, paprika, garlic<i>przyprawy</i></span><b></b></label>
+</div>
+</div>
+</div>
+<div class="prepbox">
+<h3 style="font-size:26px">Prep plan</h3>
+<ol class="prep">
+<li><b>Sunday</b><p>Boil 1.4 kg of potatoes for Monday to Wednesday. Hard-boil 9 eggs if you like them boiled. Cool, then keep in closed boxes in the fridge.</p></li>
+<li><b>Wednesday</b><p>Boil 1.8 kg of potatoes for Thursday to Sunday.</p></li>
+<li><b>Each day</b><p>Lunch is one tray, about 25 minutes with pre-boiled potatoes. Dinner takes 5 minutes: mix the gzik and warm the potatoes.</p></li>
+<li><b>Bread</b><p>Freeze it sliced and toast slices straight from the freezer, so it never goes stale.</p></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.swg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.swc{background:var(--card);border:2.5px solid var(--edge);border-radius:20px;overflow:hidden;box-shadow:5px 5px 0 var(--edge);transition:transform .2s,box-shadow .2s}
+.swc:hover{transform:translate(-2px,-4px) rotate(-.8deg);box-shadow:8px 10px 0 var(--edge)}
+.swc:nth-child(even):hover{transform:translate(-2px,-4px) rotate(.8deg)}
+.swc h3{font-size:24px;padding:12px 14px;color:var(--dk);border-bottom:2.5px solid var(--edge)}
+.x1 h3{background:var(--sun)}.x2 h3{background:var(--coral)}.x3 h3{background:var(--mint)}.x4 h3{background:var(--lilac)}
+.swc ul{list-style:none;margin:0;padding:4px 14px 8px}
+.swc li{padding:11px 0;border-bottom:2px dotted var(--line);font-size:15px;line-height:1.35}
+.swc li:last-child{border-bottom:0}
+.swc .fr{display:flex;align-items:center;gap:6px;font-weight:800;margin-bottom:2px}
+.swc .fr svg{flex:none;width:18px;height:12px;color:var(--berry)}
+.swc i{display:block;font-style:normal;font-size:13px;color:var(--mut)}
+.rh{font-size:28px;margin:44px 0 16px}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rule{padding:16px;border-radius:18px;border:2.5px solid var(--c);background:color-mix(in srgb,var(--c) 20%,var(--bg));font-size:15px}
+.rule b{display:block;font-family:Fredoka,Nunito,sans-serif;font-size:21px;font-weight:600;margin-bottom:4px}
+@media(max-width:1040px){.swg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.swg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arr" viewBox="0 0 18 12"><path d="M1 6h14M11 1.5 16 6l-5 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<section class="band" id="swaps">
+<div class="wrap">
+<div class="sec"><h2>Swaps</h2><p class="mut">Bored of something? Swap it for the option below it. Calories and protein stay close, and a few swaps are a little lighter.</p></div>
+<div class="swg">
+<div class="swc x1"><h3>Breakfast</h3><ul>
+<li><span class="fr">3 eggs<svg><use href="#arr"/></svg></span>150&nbsp;g half-fat cottage cheese with chives, on the bread<i>twaróg półtłusty</i></li>
+<li><span class="fr">3 eggs<svg><use href="#arr"/></svg></span>2 eggs plus 60&nbsp;g turkey or chicken ham<i>szynka z indyka</i></li>
+<li><span class="fr">Rye bread, 105&nbsp;g<svg><use href="#arr"/></svg></span>Wholegrain bread, same weight<i>chleb pełnoziarnisty</i></li>
+<li><span class="fr">Rye bread, 105&nbsp;g<svg><use href="#arr"/></svg></span>Wholegrain crispbread, about 65&nbsp;g<i>pieczywo chrupkie</i></li>
+<li><span class="fr">Tomato or cucumber<svg><use href="#arr"/></svg></span>Any raw veg: pepper, radishes, lettuce<i>papryka, rzodkiewka, sałata</i></li>
+</ul></div>
+<div class="swc x2"><h3>Lunch</h3><ul>
+<li><span class="fr">Chicken breast, 150&nbsp;g<svg><use href="#arr"/></svg></span>Turkey breast, 150&nbsp;g<i>filet z indyka</i></li>
+<li><span class="fr">Chicken breast, 150&nbsp;g<svg><use href="#arr"/></svg></span>Skinless chicken thigh fillet, 130&nbsp;g<i>filet z udka kurczaka</i></li>
+<li><span class="fr">Chicken breast, 150&nbsp;g<svg><use href="#arr"/></svg></span>Frozen pollock or cod, 200&nbsp;g<i>mintaj, dorsz</i></li>
+<li><span class="fr">Potatoes, 350&nbsp;g<svg><use href="#arr"/></svg></span>Sweet potatoes, same weight<i>bataty</i></li>
+<li><span class="fr">Frozen mixed veg<svg><use href="#arr"/></svg></span>Any plain frozen veg: broccoli, green beans, cauliflower<i>brokuły, fasolka szparagowa, kalafior</i></li>
+</ul></div>
+<div class="swc x3"><h3>Snack</h3><ul>
+<li><span class="fr">Protein powder, 1 scoop<svg><use href="#arr"/></svg></span>200&nbsp;g more natural skyr<i>skyr naturalny</i></li>
+<li><span class="fr">Skyr, 150&nbsp;g<svg><use href="#arr"/></svg></span>High-protein yogurt or pudding, 150&nbsp;g<i>jogurt proteinowy</i></li>
+<li><span class="fr">Banana<svg><use href="#arr"/></svg></span>1 apple plus 5&nbsp;g more walnuts<i>jabłko</i></li>
+<li><span class="fr">Banana<svg><use href="#arr"/></svg></span>200&nbsp;g frozen berries<i>owoce leśne mrożone</i></li>
+<li><span class="fr">Walnuts, 15&nbsp;g<svg><use href="#arr"/></svg></span>15&nbsp;g almonds, or 1 tbsp peanut butter<i>migdały, masło orzechowe</i></li>
+</ul></div>
+<div class="swc x4"><h3>Dinner</h3><ul>
+<li><span class="fr">Cottage cheese, 200&nbsp;g<svg><use href="#arr"/></svg></span>1 can of tuna in water plus 1 egg<i>tuńczyk w sosie własnym</i></li>
+<li><span class="fr">Cottage cheese, 200&nbsp;g<svg><use href="#arr"/></svg></span>250&nbsp;g natural skyr, mixed the same way (a little lighter)<i>skyr naturalny</i></li>
+<li><span class="fr">Natural yogurt<svg><use href="#arr"/></svg></span>Natural skyr, same amount<i>skyr naturalny</i></li>
+<li><span class="fr">Potatoes, 100&nbsp;g<svg><use href="#arr"/></svg></span>Sweet potato, same weight<i>batat</i></li>
+<li><span class="fr">Radishes and chives<svg><use href="#arr"/></svg></span>Cucumber, dill or green onion<i>ogórek, koperek, dymka</i></li>
+</ul></div>
+</div>
+<h3 class="rh">Daily rules</h3>
+<div class="rgrid">
+<div class="rule" style="--c:var(--sky)"><b>Drinks</b>Water, 2–2.5&nbsp;L a day. Coffee and tea without sugar, and zero-sugar drinks, don't count.</div>
+<div class="rule" style="--c:var(--mint)"><b>Hungry?</b>Add cucumber, tomato or extra frozen veg. They barely add calories.</div>
+<div class="rule" style="--c:var(--sun)"><b>Off-plan meal</b>Go back to the plan at the next meal. Don't skip meals to make up for it.</div>
+<div class="rule" style="--c:var(--lilac)"><b>Sleep</b>Aim for 7 hours or more. Short sleep makes hunger harder to handle.</div>
+</div>
+</div>
+</section>
+
+<style>
+.foot{border-top:2.5px solid var(--edge);padding-block:24px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px}
+.foot p:first-child{max-width:80ch}
+</style>
+<footer class="band foot">
+<div class="wrap"><p class="mut">Calories are typical label values, so your packs may differ a little. 1,900 kcal is a starting point, and your weigh-ins decide the rest. If you have a medical condition, check with your doctor first.</p><p class="save" data-save>Saved on this phone</p></div>
+</footer>
+
+<script>
+{
+const KEY='cut6-v1';
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const dayDiff=(a,b)=>Math.round((b-a)/864e5);
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MINUS='−';
+const nextMon=()=>{const t=today();return addD(t,(8-t.getDay())%7)};
+let S={start:iso(nextMon()),days:{},w:{},shop:{}};
+let mode='local',ref=null,timer=null,writing=false,again=false,dirty=false,confirmed=false;
+
+const norm=o=>{
+ const n={start:S.start,days:{},w:{},shop:{}};
+ if(!o||typeof o!=='object')return n;
+ if(typeof o.start==='string'&&parse(o.start))n.start=o.start;
+ if(o.days&&typeof o.days==='object')for(const k in o.days)if(o.days[k]===true&&+k>=1&&+k<=42)n.days[k]=true;
+ if(o.w&&typeof o.w==='object')for(const k in o.w){const v=o.w[k];if(typeof v==='number'&&isFinite(v)&&+k>=0&&+k<=6)n.w[k]=v}
+ if(o.shop&&typeof o.shop==='object')for(const k in o.shop)if(o.shop[k]===true&&/^s\d{1,2}$/.test(k))n.shop[k]=true;
+ return n;
+};
+const setSave=t=>{for(const e of document.querySelectorAll('[data-save]'))e.textContent=t};
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+try{const r=localStorage.getItem(KEY);if(r)S=norm(JSON.parse(r))}catch(e){}
+
+async function flush(){
+ if(!ref)return;
+ if(writing){again=true;return}
+ writing=true;dirty=false;
+ try{await ref.set(JSON.parse(JSON.stringify(S)));setSave('Saved to your account')}
+ catch(e){if(e&&e.code==='invalid_argument'){ref=null;mode='local';setSave('Saved on this phone')}else{dirty=true;setSave('Not saved yet, retrying on your next change')}}
+ writing=false;
+ if(again){again=false;flush()}
+}
+function save(){
+ local();
+ if(mode==='db'&&ref){dirty=true;setSave('Saving…');clearTimeout(timer);timer=setTimeout(flush,600)}
+ else setSave('Saved on this phone');
+}
+
+function renderGrid(){
+ const st=parse(S.start)||nextMon(),idx=dayDiff(st,today());
+ const cw=idx>=0&&idx<42?Math.floor(idx/7)+1:0;
+ let h='<span></span>';
+ for(let c=0;c<7;c++)h+=`<span class="dh">${DN[addD(st,c).getDay()]}</span>`;
+ for(let r=0;r<6;r++){
+  h+=`<span class="wk${cw===r+1?' now':''}">Wk ${r+1}</span>`;
+  for(let c=0;c<7;c++){
+   const i=r*7+c,d=addD(st,i),n=i+1,done=!!S.days[n],fut=i>idx;
+   const m=(i===0||d.getDate()===1)?MN[d.getMonth()]:'';
+   h+=`<button type="button" class="cell${done?' done':''}${i===idx?' today':''}" style="--i:${i}" data-n="${n}"${fut?' disabled':''} aria-pressed="${done}" aria-label="Day ${n}, ${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}"><span class="d">${d.getDate()}</span><span class="m">${m}</span></button>`;
+  }
+ }
+ $('grid').innerHTML=h;
+ const cnt=Object.keys(S.days).length;
+ $('pm').style.width=(cnt/42*100)+'%';
+ let streak=0;
+ if(idx>=0){let i=Math.min(idx,41);if(!S.days[i+1])i--;while(i>=0&&S.days[i+1]){streak++;i--}}
+ const sk=streak>=2?`, ${streak}-day streak`:'';
+ if(idx<0){$('pbig').textContent='Day 0';$('psm').textContent=`Starts ${DL[st.getDay()]} ${st.getDate()} ${MN[st.getMonth()]}, in ${-idx} ${idx===-1?'day':'days'}`}
+ else if(idx>=42){$('pbig').textContent='You did it!';$('psm').textContent=`${cnt} of 42 days on plan`}
+ else{$('pbig').textContent=`Day ${idx+1} of 42`;$('psm').textContent=`Week ${cw}, ${cnt} ${cnt===1?'day':'days'} on plan${sk}`}
+ const si=$('start');if(document.activeElement!==si)si.value=S.start;
+ for(const li of document.querySelectorAll('#wlist li'))li.classList.toggle('now',+li.dataset.w===cw);
+}
+
+const num=s=>{const v=parseFloat(String(s).replace(',','.'));return isFinite(v)&&v>=30&&v<=300?Math.round(v*10)/10:null};
+const has=k=>typeof S.w[k]==='number';
+const f1=v=>v.toFixed(1);
+const sg=v=>v<0?MINUS:v>0?'+':'';
+const rateAt=k=>{if(!has(k))return null;for(let p=k-1;p>=0;p--)if(has(p))return Math.round((S.w[p]-S.w[k])/S.w[p]*1000/(k-p))/10;return null};
+
+function verdict(){
+ let last=-1;for(let k=0;k<=6;k++)if(has(k))last=k;
+ let hd,tx,tot='',rec=null;
+ if(!has(0)){hd='No weigh-ins yet';tx='Enter your start weight, then each week’s average. Your first verdict comes after week 1.'}
+ else if(last<1){const w0=S.w[0];hd='Start logged';tx=`Your target: lose ${f1(w0*.005)}–${f1(w0*.01)} kg a week.`;rec='hold'}
+ else{
+  const r=rateAt(last),w0=S.w[0],ch=S.w[last]-w0;
+  const rs=r>=0?`You lost ${f1(r)}% this week.`:`You gained ${f1(-r)}% this week.`;
+  if(last===1){hd='Week 1 done';tx=`${rs} Week 1 drops faster from water, so start judging from week 2.`;rec='hold'}
+  else if(r>1){hd='Faster than needed';tx=`${rs} Step up to 1,980 kcal to protect your muscle and energy.`;rec='up'}
+  else if(r>=.5){hd='On track, nice work';tx=`${rs} Keep the menu exactly as it is.`;rec='hold'}
+  else{
+   let pr=null;for(let p=last-1;p>=2;p--)if(has(p)){pr=rateAt(p);break}
+   if(pr!==null&&pr<.5){hd='Two slow weeks';tx=`${rs} That makes two slow weeks in a row, so step down to 1,780 kcal.`;rec='down'}
+   else{hd='A bit slow';tx=`${rs} Hold for one more week. If next week is also under 0.5%, step down.`;rec='hold'}
+  }
+  tot=`Total so far: ${sg(ch)}${f1(Math.abs(ch))} kg (${sg(ch)}${f1(Math.abs(ch/w0*100))}%) since the start.`;
+ }
+ $('vhd').textContent=hd;$('vtxt').textContent=tx;$('vtot').textContent=tot;
+ for(const e of document.querySelectorAll('.rung'))e.classList.toggle('rec',e.dataset.r===rec);
+}
+
+const svg=$('wsvg');
+function drawChart(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ if(!has(0)){svg.innerHTML=`<rect x="1" y="1" width="${W-2}" height="${H-2}" rx="20" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-dasharray="7 7"/><text x="${W/2}" y="${H/2-4}" text-anchor="middle">Enter your start weight</text><text x="${W/2}" y="${H/2+16}" text-anchor="middle">to draw your target band</text>`;return}
+ const w0=S.w[0],ks=[0,1,2,3,4,5,6],hi=k=>w0*Math.pow(.995,k),lo=k=>w0*Math.pow(.99,k);
+ const vals=ks.filter(has).map(k=>S.w[k]);
+ let mn=Math.min(lo(6),...vals),mx=Math.max(w0,...vals);const pd=Math.max(.6,(mx-mn)*.12);mn-=pd;mx+=pd;
+ const L=40,R=W<520?14:22,T=26,B=30;
+ const x=k=>L+k*(W-L-R)/6,y=v=>T+(mx-v)/(mx-mn)*(H-T-B);
+ const step=[.5,1,2,2.5,5,10,20].find(s=>(mx-mn)/s<=5)||20;
+ let g='';
+ for(let v=Math.ceil(mn/step)*step;v<=mx;v+=step){const yy=y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-dasharray="3 5"/><text x="${L-8}" y="${yy+4}" text-anchor="end">${+v.toFixed(1)}</text>`}
+ for(const k of ks)g+=`<text x="${x(k)}" y="${H-8}" text-anchor="middle">${k===0?(W<520?'S':'Start'):(W<520?k:'Wk '+k)}</text>`;
+ const band='M'+ks.map(k=>`${x(k)},${y(hi(k))}`).join('L')+'L'+ks.slice().reverse().map(k=>`${x(k)},${y(lo(k))}`).join('L')+'Z';
+ g+=`<path d="${band}" fill="var(--mint)" fill-opacity=".25" stroke="var(--mint)" stroke-width="2" stroke-linejoin="round"/>`;
+ let line='',prev=false;
+ for(const k of ks){if(has(k)){line+=(prev?'L':'M')+x(k)+','+y(S.w[k]);prev=true}else prev=false}
+ g+=`<path d="${line}" fill="none" stroke="var(--berry)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+ for(const k of ks.filter(has))g+=`<circle cx="${x(k)}" cy="${y(S.w[k])}" r="7" fill="var(--berry)" stroke="var(--bg)" stroke-width="3"/><text class="lbl" x="${x(k)}" y="${y(S.w[k])-14}" text-anchor="middle">${f1(S.w[k])}</text>`;
+ svg.innerHTML=g;
+}
+const ro=new ResizeObserver(drawChart);ro.observe(svg);
+
+function renderWeigh(){
+ for(let k=0;k<=6;k++){
+  const inp=$('w'+k);
+  if(document.activeElement!==inp)inp.value=has(k)?f1(S.w[k]):'';
+  const c=$('c'+k);
+  if(k>0&&has(k)&&has(k-1)){const d=S.w[k]-S.w[k-1],p=d/S.w[k-1]*100;c.innerHTML=`<b>${sg(d)}${f1(Math.abs(d))} kg</b>${sg(d)}${f1(Math.abs(p))}%`}
+  else c.textContent='';
+ }
+ verdict();drawChart();
+}
+function renderShop(){for(const c of document.querySelectorAll('.it input'))c.checked=!!S.shop[c.id]}
+const render=()=>{renderGrid();renderWeigh();renderShop()};
+const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLS=['#ffd23f','#ff7a66','#ff4f9a','#59bfff','#b9a2ff','#3ccf91'];
+function burst(c){
+ for(let j=0;j<12;j++){
+  const a=j/12*Math.PI*2+Math.random()*.4,r=26+Math.random()*22,s=document.createElement('span');
+  s.className='bit';s.style.background=COLS[j%COLS.length];
+  s.style.setProperty('--dx',(Math.cos(a)*r).toFixed(1)+'px');s.style.setProperty('--dy',(Math.sin(a)*r).toFixed(1)+'px');
+  if(j%3===0)s.style.borderRadius='50%';
+  s.addEventListener('animationend',()=>s.remove());
+  c.appendChild(s);
+ }
+}
+function countUp(){
+ if(calm)return;
+ const els=[...document.querySelectorAll('.figs b[data-to]')],t0=performance.now(),D=1100;
+ const step=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);for(const el of els){el.textContent=Math.round(+el.dataset.to*e).toLocaleString('en-US')+el.dataset.u}if(p<1)requestAnimationFrame(step)};
+ requestAnimationFrame(step);
+}
+
+$('grid').addEventListener('click',e=>{
+ const b=e.target.closest('.cell');if(!b||b.disabled)return;
+ const n=b.dataset.n,on=!S.days[n];
+ if(on)S.days[n]=true;else delete S.days[n];
+ renderGrid();
+ if(on){const c=$('grid').querySelector(`[data-n="${n}"]`);if(c){c.classList.add('pop');if(!calm)burst(c)}}
+ save();
+});
+$('start').addEventListener('change',e=>{if(parse(e.target.value)){S.start=e.target.value;renderGrid();save()}});
+for(let k=0;k<=6;k++){
+ const inp=$('w'+k);
+ inp.addEventListener('input',()=>{const v=num(inp.value);if(v===null)delete S.w[k];else S.w[k]=v;renderWeigh();save()});
+ inp.addEventListener('blur',()=>{inp.value=has(k)?f1(S.w[k]):''});
+}
+document.querySelector('.cols').addEventListener('change',e=>{const c=e.target;if(!c.matches('input[type=checkbox]'))return;if(c.checked)S.shop[c.id]=true;else delete S.shop[c.id];save()});
+$('reset').addEventListener('click',()=>{S.shop={};renderShop();save()});
+
+if(!calm){$('grid').classList.add('intro');setTimeout(()=>$('grid').classList.remove('intro'),1400)}
+render();
+countUp();
+setSave('Saved on this phone');
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+
+}
+</script>
+</body>
+</html>
